@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+    <bean id="alien" class="com.sahil.Alien" autowire="byName" >
+        <!-- Works when order is correct -->
+        <!-- <constructor-arg value="21"/>
+        <constructor-arg ref="laptopBean"/> -->
+        <property name="age" value="21"/>
+        <property name="computer" >
+            <bean id="computer1" class="com.sahil.Laptop">
+            </bean>
+        </property>
+
+        <!-- Works when conssturctor have different types -->
+        <!-- <constructor-arg type="int" value="21"/>
+        <constructor-arg type="com.sahil.Laptop" ref="laptopBean"/> -->
+
+        <!-- Using index -->
+        <!-- <constructor-arg index="0" value="21"/>
+        <constructor-arg index="1" ref="laptopBean"/> -->
+
+        <!-- Using name but here order is important-->
+        <!-- <constructor-arg name="age" value="21"/>
+        <constructor-arg name="laptop" ref="laptopBean"/> -->
+
+    </bean>
+
+    <!-- <bean id="computer1" class="com.sahil.Laptop">
+    </bean> -->
+
+    <!-- <bean id="computer2" class="com.sahil.Desktop" lazy-init="true" >
+    </bean> -->
+
+</beans>
+
